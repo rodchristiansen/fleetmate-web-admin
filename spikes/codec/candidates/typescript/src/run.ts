@@ -339,9 +339,9 @@ function plutilXml(bytes: Uint8Array): string {
 function xmlFixture(fx: Fixture) {
   const src = fs.readFileSync(path.join(FIX, fx.file), "utf8");
   const libs: [string, () => any, (o: any) => string][] = [
-    ["plist@5.0.0", () => plist.parse(src), (o) => plist.build(o)],
+    ["plist@5.0.1", () => plist.parse(src), (o) => plist.build(o)],
     [
-      "plist@5.0.0 indent=tab",
+      "plist@5.0.1 indent=tab",
       () => plist.parse(src),
       (o) => plist.build(o, { indent: "\t" }) + "\n",
     ],
@@ -426,7 +426,7 @@ function binaryFixture(fx: Fixture) {
     ) as ArrayBuffer;
   const libs: [string, () => any, (o: any) => Uint8Array][] = [
     [
-      "plist@5.0.0 (parseBinary/buildBinary)",
+      "plist@5.0.1 (parseBinary/buildBinary)",
       () => plist.parseBinary(u8),
       (o) => plist.buildBinary(o),
     ],
